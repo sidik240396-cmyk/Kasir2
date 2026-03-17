@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percetakan David - Kasir</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #ff0000, #cc0000); 
+            color: #333; 
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { 
+            text-align: center; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .title { 
+            font-size: 3em; 
+            font-weight: bold; 
+            color: #ff0000; 
+            margin-bottom: 10px;
+        }
+        .main { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .section { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .section h3 { color: #ff0000; margin-bottom: 15px; }
+        
+        /* PRODUK */
+        #searchProduk { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #ff0000; 
+            border-radius: 5px; 
+            margin-bottom: 15px; 
+            font-size: 16px;
+        }
+        .produk-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+            gap: 15px; 
+            max-height: 500px; 
+            overflow-y: auto;
+        }
+        .produk-item { 
+            border: 2px solid #eee; 
+            padding: 15px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .produk-item:hover { 
+            border-color: #ff0000; 
+            box-shadow: 0 5px 15px rgba(255,0,0,0.2);
+        }
+        .produk-item.selected { 
+            border-color: #ff0000; 
+            background: #fff5f5;
+        }
+        .produk-nama { font-weight: bold; margin-bottom: 10px; }
+        .produk-harga { 
+            font-size: 1.3em; 
+            color: #ff0000; 
+            font-weight: bold;
+        }
+        .btn-tambah { 
+            width: 100%; 
+            padding: 10px; 
+            background: #ff0000; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .btn-tambah:hover { background: #cc0000; }
+        
+        /* KERANJANG */
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px; 
+            margin-bottom: 10px; 
+            background: #f9f9f9; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+        }
+        input[type="number"] { 
+            width: 60px; 
+            padding: 5px; 
+            border: 1px solid #ff0000; 
+            text-align: center;
+        }
+        .btn-hapus { 
+            background: #ff4444; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            border-radius: 3px; 
+            cursor: pointer;
+        }
+        
+        /* TOTAL */
+        .total-section { 
+            background: #ff0000; 
+            color: white; 
+            padding: 20px; 
+            text-align: center; 
+            border-radius: 10px; 
+            margin-top: 15px;
+        }
+        #totalAmount { font-size: 2em; font-weight: bold; }
+        
+        /* CUSTOMER */
+        .customer-input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #ff0000; 
+            border-radius: 5px; 
+            margin-bottom: 10px; 
+            font-size: 16px;
+        }
+        
+        /* BUTTONS */
+        .btn { 
+            width: 100%; 
+            padding: 15px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            margin: 5px 0;
+        }
+        .btn-primary { background: #ff0000; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-warning { background: #ffc107; color: #333; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        
+        /* HISTORY */
+        .history-item { 
+            padding: 15px; 
+            margin: 10px 0; 
+            background: #f0f0f0; 
+            border-left: 4px solid #ff0000; 
+            cursor: pointer;
+        }
+        .history-item:hover { background: #e0e0e0; }
+        
+        /* STRUK */
+        .struk-preview { 
+            background: white; 
+            padding: 30px; 
+            margin: 20px 0; 
+            border-radius: 10px; 
+            font-family: monospace; 
+            max-width: 350px; 
+            margin: 20px auto;
+        }
+        
+        .hidden { display: none; }
+        
+        @media (max-width: 768px) {
+            .main { grid-template-columns: 1fr; }
+            .title { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">PERCETAKAN DAVID</h1>
+            <p style="color: #666; font-size: 1.2em;">Sistem Kasir Otomatis - Pilih Produk & Cetak Struk</p>
+        </div>
+
+        <div class="main">
+            <!-- PRODUK -->
+            <div class="section">
+                <h3>📋 Daftar Produk</h3>
+                <input type="text" id="searchProduk" placeholder="Cari produk..." onkeyup="filterProduk()">
+                <div class="produk-grid" id="produkList"></div>
+            </div>
+
+            <!-- KERANJANG -->
+            <div class="section">
+                <h3>🛒 Keranjang <span id="cartCount">(0)</span></h3>
+                <div id="cartItems"></div>
+                
+                <input type="text" class="customer-input" id="customerName" placeholder="Nama Pelanggan">
+                <input type="text" class="customer-input" id="customerPhone" placeholder="No. HP">
+                
+                <div class="total-section">
+                    <div>Total: <span id="totalAmount">Rp 0</span></div>
+                    <button class="btn btn-primary" onclick="clearCart()">Kosongkan</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+            <button class="btn btn-success" onclick="saveTransaction()">💾 Simpan</button>
+            <button class="btn btn-warning" onclick="printReceipt()">🖨️ Cetak Struk</button>
+        </div>
+
+        <!-- STRUK PREVIEW -->
+        <div class="section hidden" id="receiptSection">
+            <h3>Struk Preview</h3>
+            <div class="struk-preview" id="receiptContent"></div>
+            <button class="btn btn-primary" onclick="backToCart()">Kembali</button>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="section">
+            <h3>📊 Riwayat Transaksi</h3>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {id:1, name:"Kartu Nama 100lembar", price:25000},
+            {id:2, name:"Brosur A5 100lembar", price:45000},
+            {id:3, name:"Spanduk 1x2m", price:85000},
+            {id:4, name:"Banner 2x3m", price:175000},
+            {id:5, name:"Flyer A4 100lembar", price:35000},
+            {id:6, name:"Poster A3", price:15000},
+            {id:7, name:"Stiker A4 10pcs", price:30000},
+            {id:8, name:"Undangan 100lembar", price:75000},
+            {id:9, name:"Kop Surat 100lembar", price:40000},
+            {id:10, name:"Amplop C6 100pcs", price:55000},
+            {id:11, name:"ID Card 10pcs", price:125000},
+            {id:12, name:"X-Banner", price:95000}
+        ];
+
+        let cart = [];
+        let history = JSON.parse(localStorage.getItem('printHistory')) || [];
+
+        function init() {
+            renderProducts();
+            renderCart();
+            renderHistory();
+            updateTotal();
+        }
+
+        function renderProducts() {
+            const list = document.getElementById('produkList');
+            list.innerHTML = '';
+            products.forEach(product => {
+                const div =
